@@ -69,9 +69,18 @@ jobs:
           def meta(i):
               return i.get("metadata") or {}
 
+          def ano(i):
+              return str(meta(i).get("ano") or i.get("publishedAt") or "")[:4]
+
           props = [i for i in itens.values()
                    if i["type"].startswith(PROPOSTAS)
-                   and meta(i).get("ano") in ("2025", "2026")]
+                   and ano(i) in ("2025", "2026")]
+          print("\n--- AMOSTRA ---")
+          recentes = sorted((i for i in itens.values()
+                             if i["type"].startswith(PROPOSTAS)),
+                            key=lambda x: x.get("publishedAt") or "", reverse=True)
+          for i in recentes[:3]:
+              print(i.get("publishedAt"), "|", repr(meta(i)))
           sem_autor = [i for i in props if not meta(i).get("autor")]
           dele = [i for i in props
                   if limpo(NOME) in limpo(meta(i).get("autor") or i.get("summary"))]
@@ -107,3 +116,4 @@ jobs:
                       print(texto_pdf(a)[:2500] or "(PDF sem texto)")
           FIM
           python teste.py
+
