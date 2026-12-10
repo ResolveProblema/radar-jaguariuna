@@ -1,0 +1,109 @@
+name: Teste do Radar
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  teste:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install requests==2.32.3 pdfplumber==0.11.4
+
+      - name: Coletar e conferir
+        env:
+          VEREADOR: "Ana Paula Espina"
+        run: |
+          cat > teste.py << 'FIM'
+          import io, json, os, time, unicodedata, collections
+          import requests, pdfplumber
+
+          SITE = "https://jaguariuna.sp.leg.br/api/public/v1/jaguariuna"
+          NOME = os.environ["VEREADOR"]
+          PROPOSTAS = ("INDICACAO", "REQUERIMENTO", "MOCAO", "PROJETO")
+
+          s = requests.Session()
+          s.headers["User-Agent"] = (
+              "RadarJaguariuna/0.1 (+https://github.com/"
+              + os.environ.get("GITHUB_REPOSITORY", "") + ")")
+
+          def baixar(url, **params):
+              time.sleep(1)
+              r = s.get(url, params=params, timeout=60)
+              r.raise_for_status()
+              return r
+
+          def limpo(t):
+              t = unicodedata.normalize("NFKD", t or "")
+              return "".join(c for c in t if not unicodedata.combining(c)).lower()
+
+          def texto_pdf(anexo):
+              dados = baixar(f"{SITE}/files/{anexo['id']}").content
+              with pdfplumber.open(io.BytesIO(dados)) as pdf:
+                  return "\n".join(p.extract_text() or "" for p in pdf.pages)
+
+          itens, cursor, pagina = {}, None, 0
+          while True:
+              j = baixar(f"{SITE}/publications",
+                         **({"cursor": cursor} if cursor else {})).json()
+              novos = [i for i in j["items"] if i["id"] not in itens]
+              itens.update({i["id"]: i for i in novos})
+              pagina += 1
+              print(f"Pagina {pagina}: {len(novos)} novas")
+              cursor = j.get("nextCursor")
+              if not cursor:
+                  break
+              if not novos or pagina >= 500:
+                  raise SystemExit("COLETA INCOMPLETA: a paginacao falhou")
+
+          print("\nTOTAL:", len(itens))
+          print(collections.Counter(i["type"] for i in itens.values()))
+
+          def meta(i):
+              return i.get("metadata") or {}
+
+          props = [i for i in itens.values()
+                   if i["type"].startswith(PROPOSTAS)
+                   and meta(i).get("ano") in ("2025", "2026")]
+          sem_autor = [i for i in props if not meta(i).get("autor")]
+          dele = [i for i in props
+                  if limpo(NOME) in limpo(meta(i).get("autor") or i.get("summary"))]
+
+          print(f"\nPropostas 2025-2026: {len(props)} ({len(sem_autor)} sem campo autor)")
+          print(f"De {NOME} (inclui coautoria): {len(dele)}")
+          print(collections.Counter(i["type"] for i in dele))
+
+          print("\n--- CONFERENCIA COM 5 PDFs ---")
+          for i in sorted(dele, key=lambda x: x["publishedAt"], reverse=True)[:5]:
+              anexos = [a for a in i["attachments"]
+                        if not a["originalName"].startswith("PRE ")]
+              if not anexos:
+                  print("SEM PDF:", i["title"])
+                  continue
+              t = limpo(texto_pdf(anexos[0]))
+              ok = "CONFERE" if limpo(NOME) in t else "NOME NAO ACHADO"
+              print(ok, "|", i["title"])
+
+          print("\n--- ULTIMA ATA: CHAMADA E VOTACAO ---")
+          atas = sorted((i for i in itens.values() if i["type"] == "ATA"
+                         and any("CHAMADA" in a["originalName"].upper()
+                                 for a in i["attachments"])),
+                        key=lambda x: x["publishedAt"], reverse=True)
+          if not atas:
+              print("Nenhuma ata com chamada separada")
+          else:
+              print(atas[0]["title"])
+              for a in atas[0]["attachments"]:
+                  n = a["originalName"].upper()
+                  if "CHAMADA" in n or "VOTA" in n:
+                      print("\n=====", n, "=====")
+                      print(texto_pdf(a)[:2500] or "(PDF sem texto)")
+          FIM
+          python teste.py
