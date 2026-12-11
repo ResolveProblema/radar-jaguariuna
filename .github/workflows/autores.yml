@@ -191,7 +191,7 @@ jobs:
           conta = collections.Counter(a for x in lidos for a in x["autores"])
           print("\n--- RESUMO ---")
           print(f"Lidos: {len(lidos)} de {len(props)} | erros agora: {erros}")
-          print("Pelo oficio:", sum(x["fonte"] == "oficio" and bool(x["autores"]) for x in lidos))
+          print("Pelo oficio:", sum(x.get("fonte") == "oficio" and bool(x["autores"]) for x in lidos))
           print("Sem autor:", sum(not x["autores"] for x in lidos))
           print("Para revisar:", sum(x["revisar"] for x in lidos))
           for nome, total in conta.most_common():
