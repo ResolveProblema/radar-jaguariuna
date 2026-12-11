@@ -35,7 +35,7 @@ jobs:
           TIPOS = ("INDICACAO", "REQUERIMENTO", "MOCAO", "PROJETO")
           LIMITE = int(os.environ.get("LIMITE") or 0)
           ARQUIVO = "dados/autores.json"
-          REGRA = 3
+          REGRA = 4
           # nome mostrado -> como procurar na assinatura (sem acento)
           VEREADORES = {
               "Ana Paula Espina": "espina", "Cristiano Cecon": "cecon",
@@ -113,6 +113,20 @@ jobs:
               with pdfplumber.open(io.BytesIO(dados)) as pdf:
                   return "\n".join(p.extract_text() or "" for p in pdf.pages)
 
+          def separar(anexos):
+              # "PRE 339" e "OF. PRE 286" sao oficios da Camara;
+              # outros "OFICIO ..." sao respostas da Prefeitura
+              oficios, proprios = [], []
+              for a in anexos:
+                  nome = limpo(a["originalName"])
+                  if re.search(r"\bpre(?![a-z])", nome):
+                      oficios.append(a)
+                  elif not re.match(r"(of\b|oficio|resp)", nome):
+                      proprios.append(a)
+              proprios.sort(key=lambda a: not re.match(
+                  r"(requerimento|indica|mocao|projeto)", limpo(a["originalName"])))
+              return oficios, proprios
+
           def salvar():
               os.makedirs("dados", exist_ok=True)
               with open(ARQUIVO, "w", encoding="utf-8") as f:
@@ -141,8 +155,7 @@ jobs:
           tabela, amostras, erros, seguidos = {}, 0, 0, 0
           for n, i in enumerate(fila, 1):
               anexos = i.get("attachments") or []
-              oficios = [a for a in anexos if a["originalName"].upper().startswith("PRE")]
-              proprios = [a for a in anexos if a not in oficios]
+              oficios, proprios = separar(anexos)
               m = re.search(MATERIA, limpo(i["title"]))
               chave = chave_de(*m.groups()) if m else None
               try:
