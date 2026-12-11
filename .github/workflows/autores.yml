@@ -35,7 +35,7 @@ jobs:
           TIPOS = ("INDICACAO", "REQUERIMENTO", "MOCAO", "PROJETO")
           LIMITE = int(os.environ.get("LIMITE") or 0)
           ARQUIVO = "dados/autores.json"
-          REGRA = 2
+          REGRA = 3
           # nome mostrado -> como procurar na assinatura (sem acento)
           VEREADORES = {
               "Ana Paula Espina": "espina", "Cristiano Cecon": "cecon",
@@ -92,6 +92,27 @@ jobs:
               antes = "\n".join(ate.split("\n")[-3:])
               return antes + depois[:600], True
 
+          MATERIA = (r"(requerimento|indicacao|mocao)(?:\s+n[o°.]*)?\s*"
+                     r"(\d+)\s*/\s*(20\d\d|\d\d)")
+          AUTOR = re.compile(MATERIA + r"\s*[-–—]\s*ver[a-z]*\.?\s+(.{3,120}?)\s*[-–—]\s")
+
+          def chave_de(tipo, numero, ano):
+              return (tipo, int(numero), int(ano) % 100)
+
+          def quem(trecho):
+              return [nome for nome, c in VEREADORES.items()
+                      if re.search(rf"\b(?:{c})\b", trecho)]
+
+          def ler_oficio(texto, tabela):
+              junto = " ".join(limpo(texto).split())
+              for m in AUTOR.finditer(junto):
+                  tabela[chave_de(*m.group(1, 2, 3))] = quem(m.group(4))
+
+          def texto_de(anexo):
+              dados = baixar(f"{SITE}/files/{anexo['id']}").content
+              with pdfplumber.open(io.BytesIO(dados)) as pdf:
+                  return "\n".join(p.extract_text() or "" for p in pdf.pages)
+
           def salvar():
               os.makedirs("dados", exist_ok=True)
               with open(ARQUIVO, "w", encoding="utf-8") as f:
@@ -117,29 +138,43 @@ jobs:
               fila = fila[:LIMITE]
           print(f"Propostas: {len(props)} | para ler agora: {len(fila)}")
 
-          amostras, erros, seguidos = 0, 0, 0
+          tabela, amostras, erros, seguidos = {}, 0, 0, 0
           for n, i in enumerate(fila, 1):
-              anexos = sorted(i.get("attachments") or [],
-                              key=lambda a: a["originalName"].startswith("PRE "))
+              anexos = i.get("attachments") or []
+              oficios = [a for a in anexos if a["originalName"].upper().startswith("PRE")]
+              proprios = [a for a in anexos if a not in oficios]
+              m = re.search(MATERIA, limpo(i["title"]))
+              chave = chave_de(*m.groups()) if m else None
               try:
-                  texto = ""
-                  if anexos:
-                      dados = baixar(f"{SITE}/files/{anexos[0]['id']}").content
-                      with pdfplumber.open(io.BytesIO(dados)) as pdf:
-                          texto = "\n".join(p.extract_text() or "" for p in pdf.pages)
-                  fim, marcado = assinatura(texto)
-                  autores = [nome for nome, chave in VEREADORES.items()
-                             if re.search(rf"\b(?:{chave})\b", fim)]
+                  oficio = texto = ""
+                  if chave and chave not in tabela and oficios:
+                      oficio = texto_de(oficios[0])
+                      ler_oficio(oficio, tabela)
+                  autores, fonte = tabela.get(chave, []), "oficio"
+                  revisar = not autores
+                  # no teste, le tambem a assinatura para comparar
+                  if (not autores or LIMITE) and proprios:
+                      texto = texto_de(proprios[0])
+                      fim, marcado = assinatura(texto)
+                      assinou = quem(fim)
+                      if not autores:
+                          autores, fonte = assinou, "assinatura"
+                          revisar = not assinou or not marcado
+                      elif assinou and set(assinou) != set(autores):
+                          revisar = True
+                          print("DIVERGE:", i["title"], "| oficio", autores,
+                                "| assinatura", assinou)
                   feito[i["id"]] = {
                       "titulo": i["title"], "tipo": i["type"],
                       "data": i["publishedAt"][:10], "autores": autores,
-                      "revisar": not autores or not marcado, "regra": REGRA}
+                      "fonte": fonte, "revisar": revisar, "regra": REGRA}
                   seguidos = 0
-                  if not autores and amostras < 6:
+                  if not autores and amostras < 5:
                       amostras += 1
                       print("\n=== SEM AUTOR:", i["title"])
-                      print("AUTORES LIDOS:", autores)
-                      print("FIM DO PDF:", texto[-700:] or "(sem texto)")
+                      print("ARQUIVOS:", [a["originalName"] for a in anexos])
+                      print("OFICIO:", oficio[:900] or "(nao lido)")
+                      print("FIM DO PDF:", texto[-300:] or "(sem texto)")
               except Exception as e:
                   erros += 1
                   seguidos += 1
@@ -156,6 +191,7 @@ jobs:
           conta = collections.Counter(a for x in lidos for a in x["autores"])
           print("\n--- RESUMO ---")
           print(f"Lidos: {len(lidos)} de {len(props)} | erros agora: {erros}")
+          print("Pelo oficio:", sum(x["fonte"] == "oficio" and bool(x["autores"]) for x in lidos))
           print("Sem autor:", sum(not x["autores"] for x in lidos))
           print("Para revisar:", sum(x["revisar"] for x in lidos))
           for nome, total in conta.most_common():
