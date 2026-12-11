@@ -35,14 +35,14 @@ jobs:
           TIPOS = ("INDICACAO", "REQUERIMENTO", "MOCAO", "PROJETO")
           LIMITE = int(os.environ.get("LIMITE") or 0)
           ARQUIVO = "dados/autores.json"
-          REGRA = 1
+          REGRA = 2
           # nome mostrado -> como procurar na assinatura (sem acento)
           VEREADORES = {
               "Ana Paula Espina": "espina", "Cristiano Cecon": "cecon",
               "Dr. Elcio": "elcio", "Geruza Reis": "geruza", "Graça": "graca",
               "Jorge Fisioterapeuta": "jorge", "Paula Savioli": "savioli",
               "Polaco": "polaco", "Pri Adabo": "adabo",
-              "Rafael Blanco": "blanco", "Rodriguinho": "rodriguinho",
+              "Rafael Blanco": "blanco", "Rodriguinho": "rodriguinho|rodrigo reis",
               "Rose Guerreira": "guerreira", "Zé Muniz": "muniz"}
 
           s = requests.Session()
@@ -78,12 +78,19 @@ jobs:
                   if paginas >= 500:
                       raise SystemExit("COLETA INCOMPLETA")
 
+          MESES = ("janeiro|fevereiro|marco|abril|maio|junho|julho|"
+                   "agosto|setembro|outubro|novembro|dezembro")
+          DATA = rf"\d{{1,2}}\s*[º°o]?\s+de\s+(?:{MESES})\s+de\s+20\d\d"
+
           def assinatura(texto):
+              # a assinatura fica junto da ultima data por extenso
               t = limpo(texto)
-              p = max(t.rfind("sala das sessoes"), t.rfind("plenario"))
-              if p >= 0:
-                  return t[p:p + 900], True
-              return t[-600:], False
+              datas = list(re.finditer(DATA, t))
+              if not datas:
+                  return t[-500:], False
+              ate, depois = t[:datas[-1].start()], t[datas[-1].start():]
+              antes = "\n".join(ate.split("\n")[-3:])
+              return antes + depois[:600], True
 
           def salvar():
               os.makedirs("dados", exist_ok=True)
@@ -122,15 +129,15 @@ jobs:
                           texto = "\n".join(p.extract_text() or "" for p in pdf.pages)
                   fim, marcado = assinatura(texto)
                   autores = [nome for nome, chave in VEREADORES.items()
-                             if re.search(rf"\b{chave}\b", fim)]
+                             if re.search(rf"\b(?:{chave})\b", fim)]
                   feito[i["id"]] = {
                       "titulo": i["title"], "tipo": i["type"],
                       "data": i["publishedAt"][:10], "autores": autores,
                       "revisar": not autores or not marcado, "regra": REGRA}
                   seguidos = 0
-                  if amostras < 4:
+                  if not autores and amostras < 6:
                       amostras += 1
-                      print("\n=== AMOSTRA:", i["title"])
+                      print("\n=== SEM AUTOR:", i["title"])
                       print("AUTORES LIDOS:", autores)
                       print("FIM DO PDF:", texto[-700:] or "(sem texto)")
               except Exception as e:
