@@ -1,0 +1,169 @@
+name: Autores do Radar
+
+on:
+  workflow_dispatch:
+    inputs:
+      limite:
+        description: "Quantos PDFs ler (0 = todos)"
+        default: "40"
+
+permissions:
+  contents: write
+
+jobs:
+  autores:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install requests==2.32.3 pdfplumber==0.11.4
+
+      - name: Ler autores
+        env:
+          LIMITE: ${{ inputs.limite }}
+        run: |
+          cat > autores.py << 'FIM'
+          import collections, io, json, os, re, time, unicodedata
+          import requests, pdfplumber
+
+          SITE = "https://jaguariuna.sp.leg.br/api/public/v1/jaguariuna"
+          TIPOS = ("INDICACAO", "REQUERIMENTO", "MOCAO", "PROJETO")
+          LIMITE = int(os.environ.get("LIMITE") or 0)
+          ARQUIVO = "dados/autores.json"
+          REGRA = 1
+          # nome mostrado -> como procurar na assinatura (sem acento)
+          VEREADORES = {
+              "Ana Paula Espina": "espina", "Cristiano Cecon": "cecon",
+              "Dr. Elcio": "elcio", "Geruza Reis": "geruza", "Graça": "graca",
+              "Jorge Fisioterapeuta": "jorge", "Paula Savioli": "savioli",
+              "Polaco": "polaco", "Pri Adabo": "adabo",
+              "Rafael Blanco": "blanco", "Rodriguinho": "rodriguinho",
+              "Rose Guerreira": "guerreira", "Zé Muniz": "muniz"}
+
+          s = requests.Session()
+          s.headers["User-Agent"] = (
+              "RadarJaguariuna/0.2 (+https://github.com/"
+              + os.environ.get("GITHUB_REPOSITORY", "") + ")")
+
+          def baixar(url, **params):
+              for tentativa in range(3):
+                  time.sleep(1 + 5 * tentativa)
+                  try:
+                      r = s.get(url, params=params, timeout=60)
+                      r.raise_for_status()
+                      return r
+                  except requests.RequestException:
+                      if tentativa == 2:
+                          raise
+
+          def limpo(t):
+              t = unicodedata.normalize("NFKD", t or "")
+              return "".join(c for c in t if not unicodedata.combining(c)).lower()
+
+          def coletar(itens):
+              cursor, paginas = None, 0
+              while True:
+                  j = baixar(f"{SITE}/publications",
+                             **({"cursor": cursor} if cursor else {})).json()
+                  itens.update({i["id"]: i for i in j["items"]})
+                  paginas += 1
+                  cursor = j.get("nextCursor")
+                  if not cursor:
+                      return
+                  if paginas >= 500:
+                      raise SystemExit("COLETA INCOMPLETA")
+
+          def assinatura(texto):
+              t = limpo(texto)
+              p = max(t.rfind("sala das sessoes"), t.rfind("plenario"))
+              if p >= 0:
+                  return t[p:p + 900], True
+              return t[-600:], False
+
+          def salvar():
+              os.makedirs("dados", exist_ok=True)
+              with open(ARQUIVO, "w", encoding="utf-8") as f:
+                  json.dump(feito, f, ensure_ascii=False, indent=1, sort_keys=True)
+
+          feito = {}
+          if os.path.exists(ARQUIVO):
+              with open(ARQUIVO, encoding="utf-8") as f:
+                  feito = json.load(f)
+
+          itens = {}
+          coletar(itens)
+          if LIMITE == 0:
+              coletar(itens)  # segunda passada, para nao pular itens
+
+          props = sorted(
+              (i for i in itens.values() if i["type"].startswith(TIPOS)
+               and (i.get("publishedAt") or "")[:4] in ("2025", "2026")),
+              key=lambda i: i["publishedAt"], reverse=True)
+          fila = [i for i in props
+                  if feito.get(i["id"], {}).get("regra") != REGRA]
+          if LIMITE:
+              fila = fila[:LIMITE]
+          print(f"Propostas: {len(props)} | para ler agora: {len(fila)}")
+
+          amostras, erros, seguidos = 0, 0, 0
+          for n, i in enumerate(fila, 1):
+              anexos = sorted(i.get("attachments") or [],
+                              key=lambda a: a["originalName"].startswith("PRE "))
+              try:
+                  texto = ""
+                  if anexos:
+                      dados = baixar(f"{SITE}/files/{anexos[0]['id']}").content
+                      with pdfplumber.open(io.BytesIO(dados)) as pdf:
+                          texto = "\n".join(p.extract_text() or "" for p in pdf.pages)
+                  fim, marcado = assinatura(texto)
+                  autores = [nome for nome, chave in VEREADORES.items()
+                             if re.search(rf"\b{chave}\b", fim)]
+                  feito[i["id"]] = {
+                      "titulo": i["title"], "tipo": i["type"],
+                      "data": i["publishedAt"][:10], "autores": autores,
+                      "revisar": not autores or not marcado, "regra": REGRA}
+                  seguidos = 0
+                  if amostras < 4:
+                      amostras += 1
+                      print("\n=== AMOSTRA:", i["title"])
+                      print("AUTORES LIDOS:", autores)
+                      print("FIM DO PDF:", texto[-700:] or "(sem texto)")
+              except Exception as e:
+                  erros += 1
+                  seguidos += 1
+                  print("ERRO:", i["title"], type(e).__name__)
+                  if seguidos >= 20:
+                      print("Muitos erros seguidos, parando.")
+                      break
+              if n % 100 == 0:
+                  salvar()
+                  print(f"{n}/{len(fila)} lidos")
+
+          salvar()
+          lidos = [feito[i["id"]] for i in props if i["id"] in feito]
+          conta = collections.Counter(a for x in lidos for a in x["autores"])
+          print("\n--- RESUMO ---")
+          print(f"Lidos: {len(lidos)} de {len(props)} | erros agora: {erros}")
+          print("Sem autor:", sum(not x["autores"] for x in lidos))
+          print("Para revisar:", sum(x["revisar"] for x in lidos))
+          for nome, total in conta.most_common():
+              print(f"{nome}: {total}")
+          FIM
+          python autores.py
+
+      - name: Guardar resultado
+        if: always()
+        run: |
+          [ -d dados ] || exit 0
+          git config user.name "robo-radar"
+          git config user.email "actions@users.noreply.github.com"
+          git add dados/autores.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Atualiza autores"
+          git pull --rebase
+          git push
