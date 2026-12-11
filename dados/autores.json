@@ -1,4 +1,46 @@
 {
+ "-3-6u8n6im": {
+  "autores": [
+   "Paula Savioli"
+  ],
+  "data": "2026-11-11",
+  "fonte": "assinatura",
+  "regra": 3,
+  "revisar": false,
+  "tipo": "INDICACAO",
+  "titulo": "Indicação Nº 314/2026 - Manutenção e reparo da calçada na Rua Coronel Amâncio Bueno, esquina com Rua Alfredo Engler"
+ },
+ "-NoJLppULc": {
+  "autores": [
+   "Jorge Fisioterapeuta"
+  ],
+  "data": "2026-11-18",
+  "fonte": "assinatura",
+  "regra": 3,
+  "revisar": false,
+  "tipo": "REQUERIMENTO",
+  "titulo": "Requerimento Nº 345/2026 - Solicitação de pavimentação asfáltica do Bairro Ana Helena – Fase 2"
+ },
+ "0YbZJXjj6o": {
+  "autores": [
+   "Jorge Fisioterapeuta"
+  ],
+  "data": "2026-11-18",
+  "fonte": "assinatura",
+  "regra": 3,
+  "revisar": false,
+  "tipo": "REQUERIMENTO",
+  "titulo": "Requerimento Nº 338/2026 - Informações sobre cooperativa de reciclagem e repasses públicos"
+ },
+ "0iISDv9_X0": {
+  "autores": [],
+  "data": "2026-11-18",
+  "fonte": "assinatura",
+  "regra": 3,
+  "revisar": true,
+  "tipo": "REQUERIMENTO",
+  "titulo": "Requerimento nº 336/2026 - Repintura da faixa de pedestres na Rua Aristides Rizzoni"
+ },
  "17gUFY5uSG": {
   "autores": [],
   "data": "2026-12-08",
@@ -11,7 +53,8 @@
  "1EnDF0-YDv": {
   "autores": [],
   "data": "2026-11-18",
-  "regra": 1,
+  "fonte": "assinatura",
+  "regra": 3,
   "revisar": true,
   "tipo": "REQUERIMENTO",
   "titulo": "Requerimento Nº 334/2026 - Roçagem e limpeza de terreno com mato alto na Rua José Dias Nova (Jardim Botânico)"
@@ -57,6 +100,26 @@
   "revisar": false,
   "tipo": "INDICACAO",
   "titulo": "Indicação Nº 329/2026 - Manutenção de bueiro e guia de concreto na Rua Horácio Poltronieri, 95 (São Pedro)"
+ },
+ "5JsdjxJGnF": {
+  "autores": [
+   "Zé Muniz"
+  ],
+  "data": "2026-11-18",
+  "fonte": "assinatura",
+  "regra": 3,
+  "revisar": false,
+  "tipo": "MOCAO",
+  "titulo": "Moção Nº 122/2026 - Pesar pelo falecimento de Maria de Souza Silva"
+ },
+ "5SZqKWStUW": {
+  "autores": [],
+  "data": "2026-11-18",
+  "fonte": "assinatura",
+  "regra": 3,
+  "revisar": true,
+  "tipo": "REQUERIMENTO",
+  "titulo": "Requerimento Nº 341/2026 - Cronograma de entrega das unidades habitacionais do Residencial Pôr do Sol"
  },
  "62bdBfdKjm": {
   "autores": [],
@@ -109,6 +172,24 @@
   "tipo": "REQUERIMENTO",
   "titulo": "Requerimento nº 361/2026 - Informações sobre despesas com decoração e ornamentação do Natal de 2026"
  },
+ "9_pIl60-du": {
+  "autores": [],
+  "data": "2026-11-11",
+  "fonte": "assinatura",
+  "regra": 3,
+  "revisar": true,
+  "tipo": "REQUERIMENTO",
+  "titulo": "Requerimento nº 309/2026 - Informações sobre relação contratual, financeira e fiscalizatória entre o Município e a ASAMAS"
+ },
+ "9jznGiZ15k": {
+  "autores": [],
+  "data": "2026-11-11",
+  "fonte": "assinatura",
+  "regra": 3,
+  "revisar": true,
+  "tipo": "INDICACAO",
+  "titulo": "Indicação nº 312/2026 - Estudos para contratação de seguro coletivo de vida e acidentes pessoais para motoristas de ambulância"
+ },
  "C2atGxNC6h": {
   "autores": [
    "Dr. Elcio"
@@ -119,6 +200,28 @@
   "revisar": false,
   "tipo": "REQUERIMENTO",
   "titulo": "Requerimento Nº 352/2026 - Informações sobre o Plano de Ação de Emergência e a segurança da população em relação à Barragem de Pedreira"
+ },
+ "CFRluUNmqD": {
+  "autores": [
+   "Ana Paula Espina"
+  ],
+  "data": "2026-11-18",
+  "fonte": "assinatura",
+  "regra": 3,
+  "revisar": false,
+  "tipo": "INDICACAO",
+  "titulo": "Indicação nº 324/2026 - Intensificação da limpeza pública nos bairros Santo Antônio do Jardim, Floresta e Bom Jardim"
+ },
+ "CVD9ozfuFV": {
+  "autores": [
+   "Graça"
+  ],
+  "data": "2026-11-11",
+  "fonte": "assinatura",
+  "regra": 3,
+  "revisar": false,
+  "tipo": "REQUERIMENTO",
+  "titulo": "Requerimento nº 310/2026 - Reitera solicitação de informações sobre a Feira Livre aos sábados"
  },
  "Cdol5ixKfG": {
   "autores": [],
@@ -140,6 +243,28 @@
   "tipo": "INDICACAO",
   "titulo": "Indicação nº 331/2026 - Manutenção e melhorias estruturais no balão da Av. Vicenzo Grangueli com a Rua Praça Emílio Marconato"
  },
+ "H5g_QQd5Zl": {
+  "autores": [
+   "Geruza Reis"
+  ],
+  "data": "2026-11-18",
+  "fonte": "assinatura",
+  "regra": 3,
+  "revisar": false,
+  "tipo": "MOCAO",
+  "titulo": "Moção Nº 121/2026 - Congratulações à Escola Municipal Prefeito Joaquim Pires Sobrinho pelo Programa Educação Viária é Vital"
+ },
+ "H8nUq4Gsyw": {
+  "autores": [
+   "Ana Paula Espina"
+  ],
+  "data": "2026-11-11",
+  "fonte": "assinatura",
+  "regra": 3,
+  "revisar": false,
+  "tipo": "INDICACAO",
+  "titulo": "Indicação nº 311/2026 - Estudo técnico para semaforização da rotatória da CPFL"
+ },
  "HvIaIx1cdV": {
   "autores": [
    "Rose Guerreira"
@@ -150,6 +275,17 @@
   "revisar": false,
   "tipo": "REQUERIMENTO",
   "titulo": "Requerimento Nº 357/2026 - Serviços de tapa-buracos na Rua Tavares (Jardim Cruzeiro do Sul)"
+ },
+ "Ib28_Xe2vd": {
+  "autores": [
+   "Ana Paula Espina"
+  ],
+  "data": "2026-11-18",
+  "fonte": "assinatura",
+  "regra": 3,
+  "revisar": false,
+  "tipo": "REQUERIMENTO",
+  "titulo": "Requerimento Nº 347/2026 - Revitalização da Praça Arten (Santo Antônio de Jardim)"
  },
  "JXjHAJS75I": {
   "autores": [
@@ -162,6 +298,28 @@
   "tipo": "INDICACAO",
   "titulo": "Indicação nº 326/2026 - Isenção de IPTU para bairros sem infraestrutura urbana básica"
  },
+ "N-RIhWcBCB": {
+  "autores": [
+   "Ana Paula Espina"
+  ],
+  "data": "2026-11-18",
+  "fonte": "assinatura",
+  "regra": 3,
+  "revisar": false,
+  "tipo": "REQUERIMENTO",
+  "titulo": "Requerimento Nº 348/2026 - Informações sobre pagamento de direitos trabalhistas de trabalhadores da empresa SISNI"
+ },
+ "N5OHwsCCXH": {
+  "autores": [
+   "Geruza Reis"
+  ],
+  "data": "2026-11-18",
+  "fonte": "assinatura",
+  "regra": 3,
+  "revisar": false,
+  "tipo": "MOCAO",
+  "titulo": "Moção Nº 120/2026 - Congratulações aos alunos da Escola Municipal Professora Maria Tereza Piva pelo Prêmio Sua Gota Faz a Diferença"
+ },
  "NAhtR0x_YL": {
   "autores": [
    "Polaco"
@@ -172,6 +330,28 @@
   "revisar": false,
   "tipo": "INDICACAO",
   "titulo": "Indicação Nº 328/2026 - Manutenção da via na Rua Hermelindo Lana, altura do nº 969, bairro Floresta"
+ },
+ "OLzVUQPkNi": {
+  "autores": [
+   "Zé Muniz"
+  ],
+  "data": "2026-11-18",
+  "fonte": "assinatura",
+  "regra": 3,
+  "revisar": false,
+  "tipo": "INDICACAO",
+  "titulo": "Indicação Nº 321/2026 - Vistoria e manutenção das bocas de lobo no Parque dos Lagos"
+ },
+ "O_PysPHEUw": {
+  "autores": [
+   "Geruza Reis"
+  ],
+  "data": "2026-11-18",
+  "fonte": "assinatura",
+  "regra": 3,
+  "revisar": false,
+  "tipo": "MOCAO",
+  "titulo": "Moção Nº 116/2026 - Congratulações aos alunos e à professora da Escola Municipal Oscarlina Pires Turato pela 4ª colocação no EPTV na Escola 2026"
  },
  "OdibPzvK6G": {
   "autores": [
@@ -196,6 +376,15 @@
   "tipo": "REQUERIMENTO",
   "titulo": "Requerimento Nº 358/2026 - Tapa-buracos e manutenção na Rua Dolores Rodrigues dos Santos (Residencial Reserva da Barra)"
  },
+ "QUID8goMNH": {
+  "autores": [],
+  "data": "2026-11-11",
+  "fonte": "assinatura",
+  "regra": 3,
+  "revisar": true,
+  "tipo": "INDICACAO",
+  "titulo": "Indicação nº 313/2026 - Estudos técnicos para cobertura da Mina d'água Fontanella (Dom Bosco)"
+ },
  "R88JL1Iu9z": {
   "autores": [
    "Ana Paula Espina"
@@ -206,6 +395,17 @@
   "revisar": false,
   "tipo": "INDICACAO",
   "titulo": "Indicação Nº 325/2026 - Sistema de videomonitoramento nas unidades escolares municipais"
+ },
+ "RckbeGHP0i": {
+  "autores": [
+   "Graça"
+  ],
+  "data": "2026-11-11",
+  "fonte": "assinatura",
+  "regra": 3,
+  "revisar": false,
+  "tipo": "REQUERIMENTO",
+  "titulo": "Requerimento nº 311/2026 - Informações sobre critérios e contrapartidas de empreendimentos imobiliários"
  },
  "SiErrKlrWw": {
   "autores": [
@@ -223,10 +423,22 @@
    "Graça"
   ],
   "data": "2026-11-18",
-  "regra": 1,
+  "fonte": "assinatura",
+  "regra": 3,
   "revisar": false,
   "tipo": "INDICACAO",
   "titulo": "Indicação nº 316/2026 - Poda de árvores na Rua De Cara, bairro Parque dos Ipês"
+ },
+ "T4JjC6xJXU": {
+  "autores": [
+   "Ana Paula Espina"
+  ],
+  "data": "2026-11-11",
+  "fonte": "assinatura",
+  "regra": 3,
+  "revisar": false,
+  "tipo": "REQUERIMENTO",
+  "titulo": "Requerimento Nº 321/2026 - Ampliação do quadro de médicos da UPA de Jaguariúna"
  },
  "TJ4Tsb96mL": {
   "autores": [
@@ -256,7 +468,8 @@
    "Dr. Elcio"
   ],
   "data": "2026-11-18",
-  "regra": 2,
+  "fonte": "assinatura",
+  "regra": 3,
   "revisar": false,
   "tipo": "INDICACAO",
   "titulo": "Indicação Nº 317/2026 - Melhorias de infraestrutura e serviços públicos no Condomínio Borda da Mata (Estrada JGR 326)"
@@ -267,10 +480,33 @@
    "Graça"
   ],
   "data": "2026-11-18",
-  "regra": 2,
+  "fonte": "assinatura",
+  "regra": 3,
   "revisar": false,
   "tipo": "INDICACAO",
   "titulo": "Indicação Nº 318/2026 - Melhorias de infraestrutura e serviços públicos no bairro Bom Jardim"
+ },
+ "WwvE83dyAm": {
+  "autores": [
+   "Geruza Reis"
+  ],
+  "data": "2026-11-18",
+  "fonte": "assinatura",
+  "regra": 3,
+  "revisar": false,
+  "tipo": "MOCAO",
+  "titulo": "Moção Nº 117/2026 - Congratulações às Escolas Municipais pelo Prêmio Escola Ouro 2025"
+ },
+ "X9VLImtU_m": {
+  "autores": [
+   "Zé Muniz"
+  ],
+  "data": "2026-11-18",
+  "fonte": "assinatura",
+  "regra": 3,
+  "revisar": false,
+  "tipo": "INDICACAO",
+  "titulo": "Indicação nº 320/2026 - Manutenção da infraestrutura do bairro Bom Jardim"
  },
  "XaVigJYGY5": {
   "autores": [
@@ -282,6 +518,28 @@
   "revisar": false,
   "tipo": "REQUERIMENTO",
   "titulo": "Requerimento Nº 354/2026 - Informações sobre a nova ala da Maternidade de Jaguariúna"
+ },
+ "ZOM0xApwqK": {
+  "autores": [
+   "Jorge Fisioterapeuta"
+  ],
+  "data": "2026-11-18",
+  "fonte": "assinatura",
+  "regra": 3,
+  "revisar": true,
+  "tipo": "REQUERIMENTO",
+  "titulo": "Requerimento Nº 344/2026 - Informações sobre iluminação LED em árvores e palmeiras de áreas públicas"
+ },
+ "Zy733EVSCS": {
+  "autores": [
+   "Jorge Fisioterapeuta"
+  ],
+  "data": "2026-11-18",
+  "fonte": "assinatura",
+  "regra": 3,
+  "revisar": false,
+  "tipo": "REQUERIMENTO",
+  "titulo": "Requerimento Nº 346/2026 - Informações sobre a execução e o encerramento do Contrato de Gestão nº 01/2019-SES (ASAMAS)"
  },
  "a8rwKJx4mj": {
   "autores": [],
@@ -303,6 +561,37 @@
   "tipo": "REQUERIMENTO",
   "titulo": "Requerimento Nº 350/2026 - Informações sobre empreendimentos e intervenções nas vias públicas"
  },
+ "aypRAoltVz": {
+  "autores": [],
+  "data": "2026-11-18",
+  "fonte": "assinatura",
+  "regra": 3,
+  "revisar": true,
+  "tipo": "REQUERIMENTO",
+  "titulo": "Requerimento Nº 337/2026 - Manutenção urgente no Parque José Theodoro de Lima"
+ },
+ "bC1d492_0e": {
+  "autores": [
+   "Dr. Elcio"
+  ],
+  "data": "2026-11-18",
+  "fonte": "assinatura",
+  "regra": 3,
+  "revisar": false,
+  "tipo": "REQUERIMENTO",
+  "titulo": "Requerimento Nº 340/2026 - Informações sobre infraestrutura e serviços públicos no bairro Bom Jardim"
+ },
+ "bc1MkC3sGE": {
+  "autores": [
+   "Graça"
+  ],
+  "data": "2026-11-18",
+  "fonte": "assinatura",
+  "regra": 3,
+  "revisar": false,
+  "tipo": "MOCAO",
+  "titulo": "Moção Nº 124/2026 - Congratulações aos Guardas Municipais Bruno Aureliano Damião, Leandro Ischinji e Josafar Sidney Gonçalves Pomponet"
+ },
  "dUeU0OLfwb": {
   "autores": [],
   "data": "2026-12-03",
@@ -322,6 +611,17 @@
   "revisar": false,
   "tipo": "REQUERIMENTO",
   "titulo": "Requerimento Nº 360/2026 - Manutenção e limpeza de bueiros no Bairro Vila Miguel Martini"
+ },
+ "gUTcPzFIJw": {
+  "autores": [
+   "Ana Paula Espina"
+  ],
+  "data": "2026-11-11",
+  "fonte": "assinatura",
+  "regra": 3,
+  "revisar": false,
+  "tipo": "REQUERIMENTO",
+  "titulo": "Requerimento Nº 303/2026 - Estudo de acesso direto pela rodovia ao RED Eventos"
  },
  "idxhr3fZJT": {
   "autores": [],
@@ -363,6 +663,17 @@
   "tipo": "PROJETO_LEI",
   "titulo": "Projeto de Lei nº 105/2026 - Institui o Selo \"Comércio Amigo do Country\" no Município de Jaguariúna"
  },
+ "n32I0WEbW6": {
+  "autores": [
+   "Geruza Reis"
+  ],
+  "data": "2026-11-18",
+  "fonte": "assinatura",
+  "regra": 3,
+  "revisar": false,
+  "tipo": "MOCAO",
+  "titulo": "Moção Nº 118/2026 - Congratulações aos alunos e à professora da Escola Municipal Professor Mário Bergamasco pelo Challenge Solution Award na FIRST LEGO League Explore"
+ },
  "nJ3mZmNOd5": {
   "autores": [],
   "data": "2026-12-08",
@@ -380,6 +691,15 @@
   "revisar": true,
   "tipo": "PROJETO_LEI_COMPLEMENTAR",
   "titulo": "Projeto de Lei Complementar nº 015/2026 - Programa Municipal de Estímulo à Requalificação de Fachadas e Valorização da Identidade Country"
+ },
+ "ndqib6Vh3X": {
+  "autores": [],
+  "data": "2026-11-18",
+  "fonte": "assinatura",
+  "regra": 3,
+  "revisar": true,
+  "tipo": "REQUERIMENTO",
+  "titulo": "Requerimento nº 335/2026 - Manutenção do ponto de ônibus na Av. Emilio Marconato"
  },
  "o1r1Wwq-jc": {
   "autores": [
@@ -419,10 +739,22 @@
    "Graça"
   ],
   "data": "2026-11-18",
-  "regra": 2,
+  "fonte": "assinatura",
+  "regra": 3,
   "revisar": false,
   "tipo": "INDICACAO",
   "titulo": "Indicação nº 319/2026 - Estudo para implantação de novos Ecopontos nos bairros"
+ },
+ "u2ywQrnOXs": {
+  "autores": [
+   "Jorge Fisioterapeuta"
+  ],
+  "data": "2026-11-17",
+  "fonte": "assinatura",
+  "regra": 3,
+  "revisar": true,
+  "tipo": "REQUERIMENTO",
+  "titulo": "Requerimento Nº 343/2026 - Informações ao CISMETRO sobre contratos e credenciamentos de empresas"
  },
  "vdN7b7o5pO": {
   "autores": [
@@ -443,6 +775,51 @@
   "revisar": true,
   "tipo": "MOCAO",
   "titulo": "Moção Nº 125/2026 - Congratulações aos Secretários Municipais e ao Superintendente da SAAEJA"
+ },
+ "wFa3JNbc-w": {
+  "autores": [
+   "Jorge Fisioterapeuta"
+  ],
+  "data": "2026-11-18",
+  "fonte": "assinatura",
+  "regra": 3,
+  "revisar": false,
+  "tipo": "REQUERIMENTO",
+  "titulo": "Requerimento Nº 339/2026 - Informações sobre atendimento telefônico do Hospital Municipal"
+ },
+ "weo96iO75B": {
+  "autores": [
+   "Jorge Fisioterapeuta"
+  ],
+  "data": "2026-11-18",
+  "fonte": "assinatura",
+  "regra": 3,
+  "revisar": false,
+  "tipo": "REQUERIMENTO",
+  "titulo": "Requerimento Nº 333/2026 - Responsáveis pelos procedimentos de fechamento, conferência e transmissão da produção e do faturamento do SUS"
+ },
+ "yiYD8aKd1m": {
+  "autores": [
+   "Dr. Elcio",
+   "Zé Muniz"
+  ],
+  "data": "2026-11-11",
+  "fonte": "assinatura",
+  "regra": 3,
+  "revisar": false,
+  "tipo": "REQUERIMENTO",
+  "titulo": "Requerimento Nº 306/2026 - Informações sobre agendamento de consultas e vagas bloqueadas no Centro de Especialidades Médicas"
+ },
+ "z55t2XT2A8": {
+  "autores": [
+   "Paula Savioli"
+  ],
+  "data": "2026-11-18",
+  "fonte": "assinatura",
+  "regra": 3,
+  "revisar": false,
+  "tipo": "MOCAO",
+  "titulo": "Moção Nº 123/2026 - Pesar pelo falecimento de Alessandra Calegari Tavares"
  },
  "zSZ9YSas4H": {
   "autores": [
